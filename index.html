@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Manchester — Wed, 16 Dec 2026</title>
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --card: #1c1c1e;
+      --border: #2c2c2e;
+      --text: #ffffff;
+      --muted: #8e8e93;
+      --accent: #0a84ff;
+      --sight: #30d158;
+      --food: #ff9f0a;
+      --shop: #bf5af2;
+      --transit: #64d2ff;
+      --hotel: #ff375f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 12px; max-width: 600px; margin: 0 auto; -webkit-font-smoothing: antialiased; }
+    header { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    h1 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .meta-line { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; font-weight: 600; flex-wrap: wrap; gap: 6px; }
+    .meta-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .day-card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .item { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.05); padding: 12px 14px; border-radius: 12px; transition: all 0.2s ease; }
+    .item.completed { opacity: 0.4; text-decoration: line-through; background: rgba(255,255,255,0.02); }
+    
+    /* Custom Checkbox */
+    .checkbox-container { display: flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+    .checkbox-container input { display: none; }
+    .checkmark { width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
+    .checkbox-container input:checked ~ .checkmark { background: var(--accent); border-color: var(--accent); }
+    .checkmark:after { content: ""; display: none; width: 5px; height: 10px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .checkbox-container input:checked ~ .checkmark:after { display: block; }
+    
+    .icon { font-size: 18px; width: 20px; text-align: center; flex-shrink: 0; }
+    .details { flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .name-link { font-weight: 700; color: #fff; font-size: 15px; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.3); text-underline-offset: 3px; }
+    .hours { font-size: 11px; color: var(--muted); font-weight: 500; line-height: 1.35; }
+    
+    .badge { font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; letter-spacing: 0.5px; white-space: nowrap; flex-shrink: 0; }
+    
+    .tag-transit { background: rgba(100, 210, 255, 0.2); color: var(--transit); }
+    .tag-sight { background: rgba(48, 209, 88, 0.2); color: var(--sight); }
+    .tag-food { background: rgba(255, 159, 10, 0.2); color: var(--food); }
+    .tag-shop { background: rgba(191, 90, 242, 0.2); color: var(--shop); }
+    .tag-hotel { background: rgba(255, 55, 95, 0.2); color: var(--hotel); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🇬🇧 MANCHESTER PLAN</h1>
+    <div class="meta-line">
+      <span>🏨 Base: <a class="meta-link" href="https://www.google.com/maps/search/?api=1&query=Cove+Minshull+Street+6+Minshull+St+Manchester+M1+3ED" target="_blank">Cove Minshull Street</a></span>
+      <span>📅 Wed, 16 Dec 2026</span>
+    </div>
+  </header>
+
+  <div class="day-card">
+    <div class="item-list">
+
+      <div class="item" id="man16-1">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-1')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🦆</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Happy+Seasons+59+Faulkner+St+Manchester+M1+4FF" target="_blank">Lunch — Happy Seasons</a>
+          <span class="hours">59 Faulkner St, Chinatown • Opens 12:00 PM • ~6 min walk from hotel</span>
+        </div>
+        <span class="badge tag-food">Lunch</span>
+      </div>
+
+      <div class="item" id="man16-2">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-2')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🚆</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Manchester+Piccadilly+Station" target="_blank">Pick up PJY at Piccadilly Station</a>
+          <span class="hours">Manchester Piccadilly • ~8 min walk from Chinatown</span>
+        </div>
+        <span class="badge tag-transit">Pick-Up</span>
+      </div>
+
+      <div class="item" id="man16-3">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-3')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🛍️</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Primark+Market+Street+Manchester" target="_blank">Primark</a>
+          <span class="hours">106–122 Market St • Open until 21:00</span>
+        </div>
+        <span class="badge tag-shop">Shop</span>
+      </div>
+
+      <div class="item" id="man16-4">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-4')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🏬</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Manchester+Arndale" target="_blank">Manchester Arndale</a>
+          <span class="hours">Market St • Open until 20:00 (21:00 peak Dec hours)</span>
+        </div>
+        <span class="badge tag-shop">Mall</span>
+      </div>
+
+      <div class="item" id="man16-5">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-5')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">👜</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Selfridges+Exchange+Square+Manchester" target="_blank">Selfridges</a>
+          <span class="hours">1 Exchange Square • Open until 20:00</span>
+        </div>
+        <span class="badge tag-shop">Shop</span>
+      </div>
+
+      <div class="item" id="man16-6">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-6')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🛒</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Marks+and+Spencer+Market+Street+Manchester" target="_blank">Marks & Spencer + M&S Café</a>
+          <span class="hours">7 Market St • Foodhall, shopping & coffee break</span>
+        </div>
+        <span class="badge tag-food">Shop/Café</span>
+      </div>
+
+      <div class="item" id="man16-7">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-7')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🛒</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Tesco+Express+Market+Street+Manchester" target="_blank">Tesco</a>
+          <span class="hours">Grab snacks, water & essentials on walk back</span>
+        </div>
+        <span class="badge tag-shop">Grocery</span>
+      </div>
+
+      <div class="item" id="man16-8">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-8')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🏨</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Cove+Minshull+Street+6+Minshull+St+Manchester+M1+3ED" target="_blank">Rest at Cove Minshull Street</a>
+          <span class="hours">6 Minshull St • Drop bags & recharge</span>
+        </div>
+        <span class="badge tag-hotel">Rest</span>
+      </div>
+
+      <div class="item" id="man16-9">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-9')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🐑</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Wing+Fat+Supermarket+49+Faulkner+St+Manchester+M1+4EE" target="_blank">Wing Fat Supermarket — Lamb Rolls</a>
+          <span class="hours">49 Faulkner St • Closes strictly at 7:00 PM (19:00) — go before dinner</span>
+        </div>
+        <span class="badge tag-shop">Grocery</span>
+      </div>
+
+      <div class="item" id="man16-10">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-10')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🥢</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=Happy+Seasons+59+Faulkner+St+Manchester+M1+4FF" target="_blank">Dinner — Happy Seasons</a>
+          <span class="hours">59 Faulkner St • Open until 23:15</span>
+        </div>
+        <span class="badge tag-food">Dinner</span>
+      </div>
+
+      <div class="item" id="man16-11">
+        <label class="checkbox-container">
+          <input type="checkbox" onchange="toggleComplete('man16-11')">
+          <span class="checkmark"></span>
+        </label>
+        <span class="icon">🍸</span>
+        <div class="details">
+          <a class="name-link" href="https://www.google.com/maps/search/?api=1&query=The+Brewers+Manchester+4+Canal+St+Manchester+M1+3HE" target="_blank">Drop by The Brewers Manchester</a>
+          <span class="hours">4 Canal St • Wed open 17:00 – 02:00</span>
+        </div>
+        <span class="badge tag-sight">Evening</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function toggleComplete(id) {
+      const el = document.getElementById(id);
+      const checkbox = el.querySelector('input[type="checkbox"]');
+      if (checkbox.checked) {
+        el.classList.add('completed');
+        localStorage.setItem(id, 'true');
+      } else {
+        el.classList.remove('completed');
+        localStorage.setItem(id, 'false');
+      }
+    }
+
+    // Load saved states
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.item').forEach(item => {
+        const id = item.id;
+        const saved = localStorage.getItem(id);
+        if (saved === 'true') {
+          item.classList.add('completed');
+          const checkbox = item.querySelector('input[type="checkbox"]');
+          if (checkbox) checkbox.checked = true;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
